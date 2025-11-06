@@ -1,4 +1,5 @@
 import { IncomingMessage, ServerResponse } from "http";
+import { usersRoutes } from "./routes/users";
 
 export const requestHandler = (req: IncomingMessage, res: ServerResponse) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -15,7 +16,7 @@ export const requestHandler = (req: IncomingMessage, res: ServerResponse) => {
   }
 
   if (req.url?.startsWith("/api/users")) {
-    userRoutes(req, res);
+    usersRoutes(req, res);
   } else {
     res.writeHead(404, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ message: "Endpoint not found" }));
