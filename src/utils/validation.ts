@@ -30,10 +30,10 @@ export const validateUserData = (
     errors.push("Age is required and must be a positive number");
   }
 
-  if (Array.isArray(data.hobbies)) {
+  if (!Array.isArray(data.hobbies)) {
     errors.push("Hobbies must be an array");
   } else if (
-    !data.hobbies.every((hobby: string) => typeof hobby === "string")
+    !data.hobbies.every((hobby: unknown) => typeof hobby === "string")
   ) {
     errors.push("Hobbies must be an array of strings");
   }
